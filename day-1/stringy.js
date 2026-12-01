@@ -15,7 +15,7 @@
 
 function length(string) {
   // YOUR CODE HERE //
-  
+  return string.length
 }
 
 /**
@@ -24,6 +24,7 @@ function length(string) {
 
 function toLowerCase(string) {
   // YOUR CODE HERE //
+  return string.toLowerCase()
 }
 
 /**
@@ -32,6 +33,7 @@ function toLowerCase(string) {
 
 function toUpperCase(string) {
   // YOUR CODE HERE //
+  return string.toUpperCase()
 }
 
 /**
@@ -46,6 +48,7 @@ function toUpperCase(string) {
  */
 function toDashCase(string) {
   // YOUR CODE HERE //
+  return string.split()
 }
 
 /**
@@ -64,6 +67,13 @@ function toDashCase(string) {
 
 function beginsWith(string, char) {
   // YOUR CODE HERE //
+  if (string[0] === char){
+    return true}
+
+    else return false
+
+
+
 }
 
 /**
@@ -89,6 +99,7 @@ function endsWith(string, char) {
  */
 function concat(stringOne, stringTwo) {
   // YOUR CODE HERE //
+  return stringOne + stringTwo
 }
 
 /**
@@ -104,6 +115,8 @@ function concat(stringOne, stringTwo) {
 function join(stringOne, stringTwo) {
   // YOUR CODE HERE //
   var args = Array.from(arguments);
+
+  return args.join()
 }
 
 /**
