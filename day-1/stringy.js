@@ -48,7 +48,7 @@ function toUpperCase(string) {
  */
 function toDashCase(string) {
   // YOUR CODE HERE //
-  return string.split()
+  return string.toLowerCase().split(' ').join('-');
 }
 
 /**
@@ -67,11 +67,10 @@ function toDashCase(string) {
 
 function beginsWith(string, char) {
   // YOUR CODE HERE //
-  if (string[0] === char){
-    return true}
-
-    else return false
-
+  if (!string || !char) {
+    return false;
+  }
+  return string[0].toLowerCase() === char.toLowerCase();
 
 
 }
@@ -90,7 +89,12 @@ function beginsWith(string, char) {
  */
 function endsWith(string, char) {
   // YOUR CODE HERE //
+  if (!string || !char) {
+    return false;
+  }
+  return string[string.length - 1].toLowerCase() === char.toLowerCase();
 }
+
 
 /**
  * Given two input Strings, return the Strings concatenated into one.
@@ -99,7 +103,7 @@ function endsWith(string, char) {
  */
 function concat(stringOne, stringTwo) {
   // YOUR CODE HERE //
-  return stringOne + stringTwo
+  return stringOne + stringTwo;
 }
 
 /**
@@ -116,7 +120,7 @@ function join(stringOne, stringTwo) {
   // YOUR CODE HERE //
   var args = Array.from(arguments);
 
-  return args.join()
+  return args.join("")
 }
 
 /**
@@ -130,6 +134,11 @@ function join(stringOne, stringTwo) {
  */
 function longest(stringOne, stringTwo) {
   // YOUR CODE HERE //
+  if (stringOne.length > stringTwo.length) {
+    return stringOne;
+  } else {
+    return stringTwo;
+  }
 }
 
 /**
@@ -141,6 +150,13 @@ function longest(stringOne, stringTwo) {
  */
 function sortAscending(stringOne, stringTwo) {
   // YOUR CODE HERE //
+  if (stringOne < stringTwo) {
+    return 1;
+  } else if (stringOne > stringTwo) {
+    return -1;
+  } else {
+    return 0;
+  }
 }
 
 /**
@@ -152,6 +168,13 @@ function sortAscending(stringOne, stringTwo) {
  */
 function sortDescending(stringOne, stringTwo) {
   // YOUR CODE HERE //
+  if (stringOne > stringTwo) {
+    return 1;
+  } else if (stringOne < stringTwo) {
+    return -1;
+  } else {
+    return 0;
+  }
 }
 
 // DON'T REMOVE THIS CODE //////////////////////////////////////////////////////
