@@ -16,6 +16,7 @@
  */
 function isArray(value) {
   // YOUR CODE HERE //
+  return Array.isArray(value);
 }
 
 /**
@@ -34,6 +35,12 @@ function isArray(value) {
  */
 function isObject(value) {
   // YOUR CODE HERE //
+  return (
+    typeof value === 'object' &&
+    value !== null &&
+    !Array.isArray(value) &&
+    !(value instanceof Date) // optional guard if Date instances shouldn't count as plain objects
+  );
 }
 
 /**
