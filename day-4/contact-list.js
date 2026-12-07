@@ -12,6 +12,11 @@
 
 function makeContact(id, nameFirst, nameLast) {
   // Solve this function first
+  return {
+    id: id,
+    nameFirst: nameFirst,
+    nameLast: nameLast
+  };
 }
 
 var contacts = [
@@ -51,7 +56,17 @@ var contacts = [
 
 function findContact(array, fullName) {
   // YOUR CODE HERE
+  for (let i = 0; i < contacts.length; i++) {
+    const contact = contacts[i];
+    const currentFullName = `${contact.nameFirst} ${contact.nameLast}`;
+    if (currentFullName === fullName) {
+      return contact;
+    }
+  }
+  return undefined;
 }
+  
+
 
 /**
  * Create a function called `removeContact` that takes in an array of contact objects and a
@@ -60,6 +75,8 @@ function findContact(array, fullName) {
  */
 function removeContact(array, contact) {
   // YOUR CODE HERE
+
+
 }
 
 /**
@@ -69,6 +86,13 @@ function removeContact(array, contact) {
  */
 function getNamesThatBeginWithLetter(array, letter) {
   // YOUR CODE HERE
+  const result = [];
+  for (let i = 0; i < array.length; i++) {
+    if (array[i].nameFirst[0].toLowerCase() === letter.toLowerCase()) {
+      result.push(array[i]);
+    }
+  }
+  return result;
 }
 
 /**
@@ -81,6 +105,8 @@ function getNamesThatBeginWithLetter(array, letter) {
  */
 function getAllContactNames(array) {
   // YOUR CODE HERE
+ 
+
 }
 
 // DON'T REMOVE THIS CODE //////////////////////////////////////////////////////

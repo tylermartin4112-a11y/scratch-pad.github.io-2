@@ -14,6 +14,9 @@
 
 function createGreaterThanFilter(base) {
   // YOUR CODE HERE
+  return function(value) {
+    return value > base;
+  };
 }
 
 /**
@@ -25,6 +28,9 @@ function createGreaterThanFilter(base) {
 
 function createLessThanFilter(base) {
   // YOUR CODE HERE
+  return function(value) {
+    return value < base;
+  };
 }
 
 /**
@@ -37,6 +43,11 @@ function createLessThanFilter(base) {
 
 function createStartsWithFilter(startsWith) {
   // YOUR CODE HERE
+  const target = startsWith.toLowerCase();
+
+  return function (string) {
+    return string.toLowerCase().startsWith(target);
+  };
 }
 
 /**
@@ -49,6 +60,9 @@ function createStartsWithFilter(startsWith) {
 
 function createEndsWithFilter(endsWith) {
   // YOUR CODE HERE //
+  return function(string) {
+    return string.toLowerCase().endsWith(endsWith.toLowerCase());
+  };
 }
 
 /**
@@ -69,6 +83,16 @@ function createEndsWithFilter(endsWith) {
  */
 function modifyStrings(strings, modify) {
   // YOUR CODE HERE
+
+  var result = [];
+
+  for (var i = 0; i < strings.length; i++) {
+    
+    result.push(modify(strings[i]));
+  }
+
+ 
+  return result;
 }
 
 /**
@@ -91,6 +115,12 @@ function modifyStrings(strings, modify) {
 
 function allStringsPass(strings, test) {
   // YOUR CODE HERE //
+  for (let i = 0; i < strings.length; i++) {
+    if (!test(strings[i])) {
+      return false;
+    }
+  }
+  return true;
 }
 
 // DON'T REMOVE THIS CODE //////////////////////////////////////////////////////

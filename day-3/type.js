@@ -51,6 +51,19 @@ function isObject(value) {
  */
 function isCollection(value) {
   // YOUR CODE HERE //
+  if (Array.isArray(value)) {
+    return true;
+  }
+
+  if (
+    value !== null &&
+    typeof value === 'object' &&
+    !(value instanceof Date)
+  ) {
+    return true;
+  }
+
+  return false;
 }
 
 /**
@@ -74,6 +87,20 @@ function isCollection(value) {
  */
 function typeOf(value) {
   // YOUR CODE HERE //
+ 
+    if (value === null) {
+      return 'null';
+    }
+    if (Array.isArray(value)) {
+      return 'array';
+    }
+    if (value instanceof Date) {
+      return 'date';
+    }
+    if (typeof value === 'object') {
+      return 'object';
+    }
+    return typeof value;
 }
 
 // DON'T REMOVE THIS CODE //////////////////////////////////////////////////////
