@@ -75,7 +75,15 @@ function findContact(array, fullName) {
  */
 function removeContact(array, contact) {
   // YOUR CODE HERE
-
+  for (let i = 0; i < array.length; i++) {
+    if (
+      array[i].nameFirst === contact.nameFirst &&
+      array[i].nameLast === contact.nameLast
+    ) {
+      array.splice(i, 1);
+      break;
+    }
+  }
 
 }
 
@@ -105,8 +113,11 @@ function getNamesThatBeginWithLetter(array, letter) {
  */
 function getAllContactNames(array) {
   // YOUR CODE HERE
- 
-
+  const fullNames = [];
+  for (let i = 0; i < array.length; i++) {
+    fullNames.push(array[i].nameFirst + ' ' + array[i].nameLast);
+  }
+  return fullNames.join('\n');
 }
 
 // DON'T REMOVE THIS CODE //////////////////////////////////////////////////////

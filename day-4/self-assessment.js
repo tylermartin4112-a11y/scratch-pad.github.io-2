@@ -11,5 +11,21 @@ example output:
 */
 
 function countGreaterThanFour(array){
+  // Step 1: Return 0 if the input is not an array
+  if (!Array.isArray(array)) {
+      return 0;
+    }
   
+    // Step 2: Initialize counter
+    let count = 0;
+  
+    // Step 3 & 4: Iterate and count strings with length strictly greater than 4
+    for (let i = 0; i < array.length; i++) {
+      if (typeof array[i] === 'string' && array[i].length > 4) {
+        count++;
+      }
+    }
+  
+    // Step 5: Return the total count
+    return count;
 }
